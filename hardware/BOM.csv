@@ -1,0 +1,13 @@
+item,quantity,notes
+Carrier,1,460 mm prototype plate
+Jog wheel,4,150 mm manual
+Central bearing,1,captive load-rated
+Jog bearings,4,low friction
+Quadrature encoder,5,incremental
+Touch sensor,4,capacitive
+MCU board,2,RP2040 class
+RS485 transceiver,2,3.3 V compatible
+Slip ring,1,rated for power and differential data
+External supply,1,certified 5 V sized by measurement
+Guard and enclosure,1,custom
+Faders,5,four channels and crossfader
