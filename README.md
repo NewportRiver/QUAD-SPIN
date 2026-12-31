@@ -55,3 +55,36 @@ External supply,1,certified 5 V sized by measurement
 Guard and enclosure,1,custom
 Faders,5,four channels and crossfader
 ```
+
+---
+
+## QUAD-SPIN ’95 — Four records. One hand. Pure analog.
+
+Experimental clean-sheet reconstruction using conventional 1990s turntable, belt-drive and analog mixer principles; no donor hardware has been disassembled or measured. No computer or DSP required during playback.
+
+### Mechanical architecture
+Use four 178 mm records centered at (+/-125,+/-125) mm on a 620 mm captive carrier. Record envelope radius = 265.8 mm, leaving 44.2 mm before the carrier edge; adjacent record clearance 72 mm. Tonearm sweep and counterweight clearance are NOT established by this calculation. Use full-scale mockups of four short tonearms mounted to the carrier; enlarge carrier if necessary. Chassis starting envelope 740 x 740 mm. Fit a positive carrier lock, guarded bearing and separate concentric master drive shaft. Carrier rotation is repositioning, not scratching.
+
+### One-hand drive
+With carrier locked, central palm grip drives a 40-tooth timing pulley; four equal 40-tooth spindle pulleys are driven by separate belts from a four-level pulley stack. Use 3 mm pitch timing belts, adjustable idlers and bidirectional friction clutches at each spindle. All four shafts rotate in the same direction at nominal 1:1 ratio. Belt planes must be separated and guarded; bearing loads and belt lengths must be determined from actual CAD. FREE disengages all four clutches; LINK engages selected clutches; QUAD engages all four. Use a mechanical interlock preventing carrier unlock while clutches engage. Disconnect motor drive before engaging manual coupling; use break-before-make switching and zero-speed engagement. Do not rigidly couple four powered motors. Use a torque-limiting hub and measure actual hand force. A 0.25 kg uniform 89 mm radius platter has inertia 0.00099 kg m²; four total 0.00396 kg m² before transmission, records and hub. At 20 rad/s² ideal torque is 0.079 N m, excluding friction. This is a sizing estimate, not measured performance.
+
+### Analog electronics
+Four donor 33/45 RPM turntable motor assemblies with their original servo boards are the preferred first prototype; retain matched motor, tachometer and controller. Independent fused low-voltage branches, certified external supplies, physical motor power cutoff, no mains on rotor. Four MM cartridges feed separate RIAA preamps on carrier; target 47 kohm input and cartridge-specified capacitance, approximately 40 dB gain at 1 kHz. Use NE5532-class audio op amps with regulated bipolar supply per datasheet. RIAA time constants 3180, 318 and 75 microseconds; verify frequency response against calibrated source. Transfer eight buffered line-level channels plus returns via rated low-noise rotary interface; first prototype may instead use a limited-travel harness with mechanical stops. Keep motor and audio wiring separate, use shielding and single-point grounding as validated by noise measurements. Four stereo channels: gain, three-band EQ, cue, channel fader, A/B/THRU assignment, replaceable low-cut-in crossfader, master and headphone outputs. Use a VCA crossfader circuit or donor analog scratch mixer; never short two active outputs together. No claim of completed circuit schematic.
+
+### Build sequence
+1. Build stationary plywood/aluminum mockup with dummy discs and hand-driven belt transmission.
+2. Verify equal direction, 1:1 displacement, independent clutch release, carrier lock and guard clearance.
+3. Fit four donor motor assemblies and validate electrical isolation from manual mode.
+4. Fit tonearms and sacrificial records; verify tracking force, anti-skate, sweep, and scratch stability before using valuable vinyl.
+5. Add phono preamps, rotary interface and analog mixer; test each channel independently.
+6. Integrate enclosure, emergency motor cutoff, torque limiter and guards. Have a qualified engineer review before powered operation.
+7. DJ trial: drums, bass, vocals and samples; one hand on hub and other on crossfader. Begin with slow forward/back scratches, then reversals. Never engage coupling at speed.
+
+### Acceptance targets (unverified)
+Four coupled discs follow master within 5 degrees after reversal; no motion transfer in FREE; selected discs only in LINK; carrier cannot unlock in coupled mode; motor cutoff works under fault; no exposed pinch points; independent 33/45 speed within 1%; measure wow/flutter, rumble, hum, crosstalk and tracking skips. Aim for RIAA response within +/-1 dB over 40 Hz–15 kHz and line-level SNR above 65 dB; report measured conditions. No physical prototype or production-ready CAD/PCB is claimed.
+
+### Prototype files
+- `variants/95/layout.scad`: parametric packaging model.
+- `variants/95/BOM.csv`: preliminary parts list.
+- `variants/95/model.py`: ideal kinematic and inertia reference.
+- `tests/test_95.py`: reference model tests.
