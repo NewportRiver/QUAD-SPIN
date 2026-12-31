@@ -1,4 +1,7 @@
 # QUAD-SPIN
+
+**One Hand. Four Decks. Total Control.**
+
 Newport River Company — Open Research. Innovation. Imagination.
 
 An open hardware five-axis DJ controller: four independent circular jog wheels on one continuously rotating circular carrier. The master axis can reposition decks or control grouped audio. Status: experimental design and executable reference model, not a validated physical MVP.
